@@ -34,6 +34,7 @@ metadata:
    - 策略管理：需求为访问控制、防火墙、审计管控等完整策略体系，包含优先级、默认策略、执行动作时，读 `references/01-theme/strategy-management.md`。
    - 任务管理：需求涉及任务管理、周期执行、失败重试、执行进度时，读 `references/01-theme/task-management.md`。
    - 实时预览配置：需求涉及效果预览、全屏预览、水印、自定义提示页等配置时，读 `references/01-theme/live-preview-config.md`。
+   - 消息中心：需求涉及消息中心、通知中心、站内信、站内消息、消息收件箱、未读消息、通知铃铛、消息红点、通知气泡、消息卡片、全部已读或全局通知入口时，读 `references/01-theme/message-center.md`；仅配置邮件、短信等通知渠道而不涉及消息查看、阅读或处理时，不命中本主题。
    - 无论是否命中主题，都进入第 2 步做基础设计拆解：命中主题时用于补齐页面骨架、控件形态与交互细节，未命中主题时作为主路径。
 2. 基础设计拆解（始终执行）：按"页面类型 → 结构规则 → 局部能力"的顺序把需求拆成页面功能设计：
    - 页面类型与骨架：先读 `references/03-patterns/01-navigation-and-hierarchy.md` 走页面类型选择决策链确定页面类型，再读 `references/02-template/01-page-types.md` 匹配具体模板和线框。
@@ -61,6 +62,7 @@ metadata:
 - 主题设计库：见 [references/01-theme/rule-configuration.md](references/01-theme/rule-configuration.md)（何时读取：需求涉及规则配置、规则组、告警规则、白名单规则、规则条件配置或规则列表批量维护时）
 - 主题设计库：见 [references/01-theme/task-management.md](references/01-theme/task-management.md)（何时读取：需求涉及任务管理、升级任务、分发任务、扫描任务、周期执行、定时执行、执行进度或失败重试时）
 - 主题设计库：见 [references/01-theme/live-preview-config.md](references/01-theme/live-preview-config.md)（何时读取：需求涉及实时预览配置、效果预览、全屏预览、水印配置、重定向页面配置或自定义提示页配置时）
+- 主题设计库：见 [references/01-theme/message-center.md](references/01-theme/message-center.md)（何时读取：需求涉及消息中心、通知中心、站内信、站内消息、消息收件箱、未读消息、通知铃铛、消息红点、通知气泡、消息卡片、全部已读或全局通知入口时；仅配置通知渠道而不涉及消息查看、阅读或处理时不读取）
 - 页面模板库：见 [references/02-template/01-page-types.md](references/02-template/01-page-types.md)（何时读取：判断页面类型、页面骨架、标题栏、内容区结构、底部操作和线框图结构时）
 - 设计模式库：见 [references/03-patterns/index.md](references/03-patterns/index.md)（何时读取：设计菜单归属与页面层级、选择设计解法（列表表格、新增编辑表单、详情信息展示）、确定控件形态、补充交互/状态/文案规则时；进入 03-patterns 前先读 index 按场景路由定位具体文档，目录新增文档只登记 index，不回改本文件）
 - 功能点设计库：见 [references/04-feature/tag-management.md](references/04-feature/tag-management.md)（何时读取：需求涉及标签配置、标签筛选、标签创建、标签管理或标签与对象关联时）
