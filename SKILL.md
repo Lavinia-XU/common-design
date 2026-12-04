@@ -39,6 +39,7 @@ metadata:
 2. 基础设计拆解（始终执行）：按"页面类型 → 结构规则 → 局部能力"的顺序把需求拆成页面功能设计：
    - 页面类型与骨架：先读 `references/03-patterns/01-navigation-and-hierarchy.md` 走页面类型选择决策链确定页面类型，再读 `references/02-template/01-page-types.md` 匹配具体模板和线框。
    - 页面结构规则：设计解法（表格、表单、详情信息展示）与交互、状态、文案规范位于 `references/03-patterns/` 下，先读 `references/03-patterns/index.md` 按场景路由定位文档，再只读命中的文档。
+   - 基础视觉规范：涉及颜色、字体、字号、行高、字重、圆角、边框、阴影、交互手势、输入控件视觉或页面间距时，读取 `references/03-patterns/07-basic-visual-spec.md`。
    - 控件级细节：确定使用下拉选择、标签等具体控件时，读取 `references/03-patterns/03-widget-patterns/` 下对应控件文档；可用控件清单见 `references/03-patterns/index.md`。
    - 局部能力：页面包含导入、导出、标签、优先级、执行周期、批量编辑等能力时，读取 `references/04-feature/` 下对应功能点文档。
    - 本步始终执行：命中主题时同样执行本步；主题文档只覆盖业务特有的页面形态与操作，页面骨架、控件形态、交互与状态细节以本节文档为准。
@@ -65,6 +66,7 @@ metadata:
 - 主题设计库：见 [references/01-theme/message-center.md](references/01-theme/message-center.md)（何时读取：需求涉及消息中心、通知中心、站内信、站内消息、消息收件箱、未读消息、通知铃铛、消息红点、通知气泡、消息卡片、全部已读或全局通知入口时；仅配置通知渠道而不涉及消息查看、阅读或处理时不读取）
 - 页面模板库：见 [references/02-template/01-page-types.md](references/02-template/01-page-types.md)（何时读取：判断页面类型、页面骨架、标题栏、内容区结构、底部操作和线框图结构时）
 - 设计模式库：见 [references/03-patterns/index.md](references/03-patterns/index.md)（何时读取：设计菜单归属与页面层级、选择设计解法（列表表格、新增编辑表单、详情信息展示）、确定控件形态、补充交互/状态/文案规则时；进入 03-patterns 前先读 index 按场景路由定位具体文档，目录新增文档只登记 index，不回改本文件）
+- 基础视觉规范：见 [references/03-patterns/07-basic-visual-spec.md](references/03-patterns/07-basic-visual-spec.md)（何时读取：涉及 SeerDesign 色彩、字体、字号、行高、字重、圆角、边框、阴影、输入控件视觉、交互手势或间距时）
 - 功能点设计库：见 [references/04-feature/tag-management.md](references/04-feature/tag-management.md)（何时读取：需求涉及标签配置、标签筛选、标签创建、标签管理或标签与对象关联时）
 - 功能点设计库：见 [references/04-feature/import.md](references/04-feature/import.md)（何时读取：需求涉及批量导入、模板下载、文件解析、导入校验或失败明细时）
 - 功能点设计库：见 [references/04-feature/export.md](references/04-feature/export.md)（何时读取：需求涉及批量导出、导出范围、导出字段、文件生成或文件下载时）
@@ -76,7 +78,7 @@ metadata:
 ## 注意事项
 
 - 本 Skill 只提供规范知识，不直接产出页面方案、HTML文件或代码。
-- 知识分层约定：场景文档（02-template、03-patterns 各主题、01-theme、04-feature）承载「该场景下的结论」；`03-patterns/02-solution-patterns/` 承载「表格、表单、详情页信息展示等设计解法的通用结论」，后续新增设计解法统一放入该目录；`03-patterns/03-widget-patterns/` 承载「控件形态与选择决策」；`05-components/idux-component-map.md` 承载「组件与样式变体识别」。同一规则的决策逻辑只写一处，其他位置保留结论并链接过去，不在两处重复描述同一决策。
+- 知识分层约定：场景文档（02-template、03-patterns 各主题、01-theme、04-feature）承载「该场景下的结论」；`03-patterns/02-solution-patterns/` 承载「表格、表单、详情页信息展示等设计解法的通用结论」，后续新增设计解法统一放入该目录；`03-patterns/03-widget-patterns/` 承载「控件形态与选择决策」；`03-patterns/07-basic-visual-spec.md` 承载「SeerDesign 基础视觉规则」；`05-components/idux-component-map.md` 承载「组件与样式变体识别」。同一规则的决策逻辑只写一处，其他位置保留结论并链接过去，不在两处重复描述同一决策。
 - 使用时应按需读取参考文件，优先读取最小相关范围。
 - 主题设计提供框架参考，不代表字段、操作和页面层级必须照搬；实际设计仍需结合业务需求和product design skill 调整。
 - 功能点设计用于补齐局部能力，放入页面方案时应简要说明设计要点，并在后续设计或编码指导中标明关联依据。

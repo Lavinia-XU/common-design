@@ -2,7 +2,7 @@
 
 ## 概览
 
-- 本目录沉淀需求拆解为页面设计所需的通用设计模式知识，分三层：页面与层级判断（01）、设计解法（02-solution-patterns）、控件级形态（03-widget-patterns），另有交互、状态、文案三个横切规范（04、05、06）。
+- 本目录沉淀需求拆解为页面设计所需的通用设计模式知识，分三层：页面与层级判断（01）、设计解法（02-solution-patterns）、控件级形态（03-widget-patterns），另有交互、状态、文案和基础视觉四个横切规范（04、05、06、07）。
 - 本文件是目录层：只回答「当前设计问题该读哪个文档」，不承载具体设计规则。
 - 进入本目录做设计前，先读本文件定位目标文档，再只读命中的文档，禁止全量加载或按文件名猜测。
 
@@ -16,6 +16,7 @@
 | [04-interaction-patterns.md](04-interaction-patterns.md) | 横切规范：二次确认、高危操作、反馈方式、弹窗抽屉边界 |
 | [05-state-patterns.md](05-state-patterns.md) | 横切规范：空状态、加载态、异常态、无权限、搜索无结果 |
 | [06-copywriting-terminology.md](06-copywriting-terminology.md) | 横切规范：界面文案、按钮文案、术语命名、提示语 |
+| [07-basic-visual-spec.md](07-basic-visual-spec.md) | 横切规范：SeerDesign 色彩、字体、排版、圆角、边框、阴影、交互手势、输入控件和间距 |
 
 ## 场景路由表
 
@@ -35,6 +36,7 @@
 | 操作要不要二次确认、反馈用消息还是弹窗抽屉、高危操作风险控制 | [04-interaction-patterns.md](04-interaction-patterns.md) |
 | 空状态、加载态、异常态、无权限、搜索无结果等极端情况怎么展示 | [05-state-patterns.md](05-state-patterns.md) |
 | 按钮和提示文案怎么写、术语命名是否统一、状态说明措辞 | [06-copywriting-terminology.md](06-copywriting-terminology.md) |
+| 颜色、字体、字号、行高、字重、圆角、阴影、输入控件视觉或页面间距 | [07-basic-visual-spec.md](07-basic-visual-spec.md) |
 
 ## 典型读取组合
 
@@ -42,10 +44,10 @@
 - 新增编辑设计：01-navigation-and-hierarchy.md 判断入口形态 → form-patterns.md 补表单规则 → 涉及下拉、标签等控件读 03-widget-patterns 对应文档 → 06 校准文案 → 要交付前端实现时，再读 form-patterns.md 第 11-13 节（状态契约、输出结构、自检清单）。
 - 功能配置设计：01-navigation-and-hierarchy.md 判断入口与容器 → config-patterns.md 定配置逻辑与配置形式 → form-patterns.md 补表单规则 → 双容器场景已配置内容按 config-patterns.md 第 7 节定表格或多卡片，再参照对应文档。
 - 详情页设计：01-navigation-and-hierarchy.md 判断要不要详情页与信息落位 → detail-info-patterns.md 定每块信息展示形式 → 05-state-patterns.md 补空态。
-- 分工边界：01-navigation-and-hierarchy.md 只做页面判断，不描述展示细节；02-solution-patterns 各文档承载解法结论；03-widget-patterns 各文档承载控件决策；横切规范全局适用。
+- 分工边界：01-navigation-and-hierarchy.md 只做页面判断，不描述展示细节；02-solution-patterns 各文档承载解法结论；03-widget-patterns 各文档承载控件决策；04-07 横切规范全局适用，其中 07 负责基础视觉规则。
 
 ## 新增约定
 
-- 新增解法文档放入 `02-solution-patterns/`，新增控件文档放入 `03-widget-patterns/`，均不带序号前缀；横切规范直接放本目录根，按现有 01-06 序号延续。
+- 新增解法文档放入 `02-solution-patterns/`，新增控件文档放入 `03-widget-patterns/`，均不带序号前缀；横切规范直接放本目录根，按现有序号延续。
 - 新增或重命名文档后，必须同步更新本文件的目录结构与场景路由表，禁止只加文件不登记。
 - 本文件只做路由与分工说明；具体规则写进对应文档，同一决策不在此重复描述。

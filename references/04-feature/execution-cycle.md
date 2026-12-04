@@ -17,7 +17,8 @@
 本契约为机器可读的结构断言，供 AI 在生成或校验设计稿时逐条对照执行周期配置项的结构。
 
 - 执行周期是**1 个表单配置项**：仅 1 个 Label、1 个横向控件容器，容器内 2-3 个控件共享该 Label。字段定义表中的「周期类型」「周期补充配置」「执行时间」是同一配置项内的逻辑数据字段，**不是 3 个独立表单配置项**。
-- 除 `tunable` 列出的项外，其余结构（字段数、容器数、布局方向、必含组件、变体联动）均不可调整。
+- 除 `tunable` 列出的项外，其余结构（字段数、容器数、布局方向、字段级组件、必含组件、变体联动）均不可调整。
+- 组件约束按字段绑定，不仅按功能汇总。文档中“多选选择框”专指 `IxSelect` 的多选下拉形态，不得理解为复选框组或平铺复选框。
 
 ```json
 {
@@ -34,11 +35,46 @@
     "controlHeight": 32
   },
   "requiredComponents": ["IxSelect", "IxTimePicker"],
+  "controlComponents": {
+    "cycleType": {
+      "label": "周期类型",
+      "component": "IxSelect",
+      "selection": "single",
+      "required": true,
+      "forbiddenComponents": ["IxCheckbox", "IxRadio", "IxRadioGroup"]
+    },
+    "weeklyDays": {
+      "label": "周几",
+      "component": "IxSelect",
+      "selection": "multiple",
+      "display": "dropdown",
+      "requiredWhen": "cycleType=每周",
+      "forbiddenComponents": ["IxCheckbox", "IxRadio", "IxRadioGroup"]
+    },
+    "monthlyDates": {
+      "label": "日期",
+      "component": "IxSelect",
+      "selection": "multiple",
+      "display": "dropdown",
+      "requiredWhen": "cycleType=每月",
+      "forbiddenComponents": ["IxCheckbox", "IxRadio", "IxRadioGroup"]
+    },
+    "executionTime": {
+      "label": "执行时间",
+      "component": "IxTimePicker",
+      "required": true,
+      "forbiddenComponents": ["IxInput", "IxSelect"]
+    }
+  },
   "variants": [
     {
       "id": "daily",
       "trigger": "cycleType=每天",
       "controls": 2,
+      "requiredControlComponents": {
+        "cycleType": "IxSelect(single)",
+        "executionTime": "IxTimePicker"
+      },
       "requiredAsciiTokens": ["周期类型选择框", "时间选择器"],
       "layout": "两个选择框平分容器宽度",
       "wireframeRef": "references/04-feature/execution-cycle.md#ec-daily-wireframe"
@@ -47,6 +83,11 @@
       "id": "weekly",
       "trigger": "cycleType=每周",
       "controls": 3,
+      "requiredControlComponents": {
+        "cycleType": "IxSelect(single)",
+        "weeklyDays": "IxSelect(multiple dropdown)",
+        "executionTime": "IxTimePicker"
+      },
       "requiredAsciiTokens": ["周期类型选择框", "周几多选选择框", "时间选择器"],
       "layout": "选择框1和选择框3固定最小宽度，中间多选选择框占据剩余空间",
       "wireframeRef": "references/04-feature/execution-cycle.md#ec-weekly-wireframe"
@@ -55,6 +96,11 @@
       "id": "monthly",
       "trigger": "cycleType=每月",
       "controls": 3,
+      "requiredControlComponents": {
+        "cycleType": "IxSelect(single)",
+        "monthlyDates": "IxSelect(multiple dropdown)",
+        "executionTime": "IxTimePicker"
+      },
       "requiredAsciiTokens": ["周期类型选择框", "日期多选选择框", "时间选择器", "1-28", "最后一天", "每行展示7个数字"],
         "lastDayOption": { "enabled": true, "adaptation": "自动适配各月实际天数，与数字日期可同时选中" },
       "layout": "选择框1和选择框3固定最小宽度，中间多选选择框占据剩余空间",
@@ -82,14 +128,17 @@
     { "type": "threeFields", "desc": "把执行周期拆成3个带独立Label的表单配置项" },
     { "type": "splitLabels", "desc": "给容器内每个控件单独配Label或单独成行" },
     { "type": "stackedLayout", "desc": "选择框纵向堆叠或换行展示" },
-    { "type": "dropDayRangeLimit", "desc": "日期面板超出1-28（如提供1-31）" }
+    { "type": "dropDayRangeLimit", "desc": "日期面板超出1-28（如提供1-31）" },
+    { "type": "replaceSelectWithCheckbox", "desc": "用IxCheckbox或平铺复选框替代每周周几/每月日期的IxSelect多选下拉" },
+    { "type": "replaceSelectWithRadio", "desc": "用IxRadio或IxRadioGroup替代周期类型的IxSelect单选下拉" },
+    { "type": "replaceTimePicker", "desc": "用IxInput或IxSelect替代执行时间的IxTimePicker" }
   ]
 }
 ```
 
 ## 控件结构
 
-执行周期配置由 2-3 个选择框横向排列组成。周期类型为“每天”时展示 2 个选择框；周期类型为“每周”或“每月”时展示 3 个选择框。
+执行周期配置由 2-3 个选择框横向排列组成。周期类型为“每天”时展示 2 个选择框；周期类型为“每周”或“每月”时展示 3 个选择框。字段组件固定为：周期类型使用 `IxSelect` 单选下拉；周几和日期使用 `IxSelect` 多选下拉；执行时间使用 `IxTimePicker`。不得将这些选择框替换为 `IxCheckbox`、`IxRadio`、`IxRadioGroup` 或普通输入框。
 
 ### 每天 {#ec-daily-wireframe}
 
@@ -100,7 +149,7 @@
 └─────────────────┘       └─────────────────┘
 ```
 
-- 展示项：周期类型选择框 + 时间选择器。
+- 展示项：周期类型 `IxSelect` 单选下拉 + 时间 `IxTimePicker`。
 - 宽度规则：两个选择框平分容器宽度。
 - 适用表达：每天固定时间执行。
 
@@ -113,7 +162,7 @@
 └──────────┘       └───────────────────┘       └─────────────────┘
 ```
 
-- 展示项：周期类型选择框 + 周几多选选择框 + 时间选择器。
+- 展示项：周期类型 `IxSelect` 单选下拉 + 周几 `IxSelect` 多选下拉 + 时间 `IxTimePicker`。
 - 宽度规则：选择框1和选择框3固定最小宽度，选择框2占据剩余空间。
 - 适用表达：每周指定星期几固定时间执行。
 
@@ -126,7 +175,7 @@
 └──────────┘       └───────────────────┘       └─────────────────┘
 ```
 
-- 展示项：周期类型选择框 + 日期多选选择框 + 时间选择器。
+- 展示项：周期类型 `IxSelect` 单选下拉 + 日期 `IxSelect` 多选下拉 + 时间 `IxTimePicker`。
 - 宽度规则：选择框1和选择框3固定最小宽度，选择框2占据剩余空间。
 - 适用表达：每月指定日期固定时间执行。
 
@@ -134,14 +183,15 @@
 
 | 字段 | 控件 | 显示条件 | 默认值 | 关键规则 |
 |---|---|---|---|---|
-| 周期类型 | 单选选择框 | 始终显示 | 每天 | 选项为每天、每周、每月；切换后联动补充配置。 |
-| 周期补充配置 | 多选选择框 | 每周或每月时显示 | 无 | 每周展示周几多选；每月展示1-28日期多选与最后一天选项。 |
-| 执行时间 | 时间选择器 | 始终显示 | 00:00:00 | 必须完整显示时、分、秒，不得截断。 |
+| 周期类型 | `IxSelect` 单选下拉 | 始终显示 | 每天 | 选项为每天、每周、每月；切换后联动补充配置；不得使用 `IxRadio` / `IxRadioGroup`。 |
+| 周期补充配置 | `IxSelect` 多选下拉 | 每周或每月时显示 | 无 | 每周展示周几多选；每月展示1-28日期多选与最后一天选项；不得使用 `IxCheckbox` 或平铺复选框。 |
+| 执行时间 | `IxTimePicker` | 始终显示 | 00:00:00 | 必须完整显示时、分、秒，不得使用 `IxInput` 或 `IxSelect` 替代。 |
 
 ### 周期类型选择框
 
 - 用途：选择执行周期粒度。
 - 类型：单选。
+- 组件：`IxSelect` 单选下拉。
 - 高度：32px。
 - 选项：每天、每周、每月。
 - 默认值：每天。
@@ -153,6 +203,7 @@
 ### 周期补充配置选择框
 
 - 显示条件：仅当周期类型为每周或每月时显示。
+- 组件：`IxSelect` 多选下拉；“多选选择框”在本功能中固定指此形态，不使用 `IxCheckbox` 或平铺复选框替代。
 - 高度：32px。
 - 与前后选择框间距：8px。
 - 宽度：自适应，占据剩余空间。
@@ -161,6 +212,7 @@
 #### 每周模式
 
 - 类型：多选。
+- 组件：`IxSelect` 多选下拉。
 - 选项：周一、周二、周三、周四、周五、周六、周日。
 - 交互：支持选择一个或多个星期；已选项以多选 Tag 或选择框内摘要展示。
 - 校验：如果业务要求周期执行必须可触发，则至少选择一个星期。
@@ -168,6 +220,7 @@
 #### 每月模式
 
 - 类型：多选，带数字面板。
+- 组件：`IxSelect` 多选下拉，展开后承载数字面板。
 - 选项：1-28 与最后一天。
 - 交互：支持选择一个或多个日期；已选项以多选 Tag 或选择框内摘要展示。
 - 最后一天：自动适配各月实际天数（含闰年2月），与数字日期可同时选中。
@@ -200,6 +253,7 @@
 
 - 用途：设置任务执行时间。
 - 类型：时间选择器。
+- 组件：`IxTimePicker`。
 - 高度：32px。
 - 默认值：00:00:00。
 - 展示格式：时:分:秒。
@@ -278,12 +332,16 @@
 - [ ] 周期类型选项为每天、每周、每月，默认每天。
 - [ ] 选择每天时，仅显示周期类型选择框和时间选择框，二者平分宽度。
 - [ ] 选择每周时，中间显示周几多选选择框。
+- [ ] 周期类型使用 `IxSelect` 单选下拉，不得使用 `IxRadio` / `IxRadioGroup`。
+- [ ] 周几使用 `IxSelect` 多选下拉，不得使用 `IxCheckbox` 或平铺复选框。
 - [ ] 周几多选选项覆盖周一到周日。
 - [ ] 选择每月时，中间显示日期多选选择框。
+- [ ] 日期使用 `IxSelect` 多选下拉，不得使用 `IxCheckbox` 或平铺复选框。
 - [ ] 日期多选弹出数字面板，范围为1-28，每行7个。
 - [ ] 数字面板中每个数字可点击选中和取消选中。
 - [ ] 数字面板包含最后一天选项，可自动适配各月实际天数。
 - [ ] 时间选择器默认值为00:00:00。
+- [ ] 执行时间使用 `IxTimePicker`，不得使用 `IxInput` 或 `IxSelect` 替代。
 - [ ] 时间选择框宽度确保时分秒完整显示。
 - [ ] 3个选择框时，选择框1和选择框3固定最小宽度，选择框2自适应占剩余空间。
 - [ ] 周期类型切换时布局过渡平滑，无明显跳动。
